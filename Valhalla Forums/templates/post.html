@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" href="/static/icon.png">
+    <title>Post</title>
+</head>
+<body>
+
+<a href="/">Back</a>
+
+<div id="post"></div>
+
+<h3>Comments</h3>
+<div id="comments"></div>
+
+<textarea id="comment"></textarea><br>
+<button onclick="addComment()">Send</button>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const postId = urlParams.get("id");
+
+async function loadPost() {
+    const res = await fetch(`/post/${postId}`);
+    const data = await res.json();
+
+    document.getElementById("post").innerHTML = `
+        <h2>${data.title}</h2>
+        <p>${data.content}</p>
+    `;
+
+    const commentsDiv = document.getElementById("comments");
+    commentsDiv.innerHTML = "";
+
+    data.comments.forEach(c => {
+        const div = document.createElement("div");
+        div.innerText = c.content;
+        commentsDiv.appendChild(div);
+    });
+}
+
+async function addComment() {
+    const content = document.getElementById("comment").value;
+
+    await fetch("/comment", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ post_id: postId, content })
+    });
+
+    loadPost();
+}
+
+loadPost();
+</script>
+
+</body>
+</html>

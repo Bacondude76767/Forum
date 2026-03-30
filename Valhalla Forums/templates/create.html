@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" href="/static/icon.png">
+    <title>Create Post</title>
+</head>
+<body>
+
+<h1>Create Post</h1>
+
+<a href="/">Back</a><br><br>
+
+<input id="title" placeholder="Title"><br><br>
+<textarea id="content" placeholder="Content"></textarea><br><br>
+
+<button onclick="createPost()">Post</button>
+
+<script>
+async function createPost() {
+    const title = document.getElementById("title").value;
+    const content = document.getElementById("content").value;
+
+    await fetch("/create", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ title, content })
+    });
+
+    window.location.href = "/";
+}
+</script>
+
+</body>
+</html>
